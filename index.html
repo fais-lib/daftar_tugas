@@ -3,42 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Tugas Cloud</title>
+    <title>Daftar Tugas Saya</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- HALAMAN LOGIN & DAFTAR -->
-    <div id="auth-container" class="container">
+    <div class="container">
         <header>
-            <h1 id="auth-title">Masuk ke Daftar Tugas</h1>
-            <p>Sinkronisasi tugas otomatis di HP & Laptop</p>
+            <h1>Daftar Tugas</h1>
+            <p id="tanggal-hari-ini"></p>
         </header>
 
-        <form id="auth-form" class="auth-form">
-            <input type="email" id="email" placeholder="Email Anda" required>
-            <input type="password" id="password" placeholder="Password (min. 6 karakter)" required>
-            <button type="submit" id="btn-auth">Masuk</button>
-        </form>
-
-        <p id="auth-error" class="error-msg"></p>
-        <p class="switch-auth">
-            <span id="switch-text">Belum punya akun?</span>
-            <a href="#" id="btn-switch-mode">Daftar sekarang</a>
-        </p>
-    </div>
-
-    <!-- HALAMAN APLIKASI UTAMA -->
-    <div id="app-container" class="container" style="display: none;">
-        <header class="app-header">
-            <div>
-                <h1>Daftar Tugas</h1>
-                <p id="user-email-display"></p>
-            </div>
-            <button id="btn-logout" class="btn-logout">Keluar</button>
-        </header>
-
-        <form id="form-tugas" class="form-tugas-cloud">
+        <form id="form-tugas" class="form-tugas">
             <input type="text" id="input-tugas" placeholder="Tulis tugas baru..." required autocomplete="off">
             <div class="input-meta">
                 <select id="input-kategori">
@@ -54,7 +30,7 @@
 
         <div class="filter-group">
             <button class="filter-btn active" data-filter="semua">Semua</button>
-            <button class="filter-btn" data-filter="belum">Belum</button>
+            <button class="filter-btn" data-filter="belum">Belum Selesai</button>
             <button class="filter-btn" data-filter="selesai">Selesai</button>
         </div>
 
@@ -66,7 +42,6 @@
         </div>
     </div>
 
-    <!-- Menggunakan type="module" untuk Firebase v10 -->
-    <script type="module" src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

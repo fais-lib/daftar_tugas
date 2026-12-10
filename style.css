@@ -16,7 +16,7 @@ body {
 .container {
     background-color: #ffffff;
     width: 100%;
-    max-width: 500px;
+    max-width: 480px;
     border-radius: 16px;
     padding: 24px 20px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -27,7 +27,7 @@ header {
 }
 
 header h1 {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     color: #1a1a1a;
 }
 
@@ -37,71 +37,8 @@ header p {
     margin-top: 4px;
 }
 
-/* Auth Styling */
-.auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.auth-form input {
-    padding: 12px 14px;
-    border: 1.5px solid #ddd;
-    border-radius: 10px;
-    font-size: 1rem;
-}
-
-.auth-form button {
-    padding: 12px;
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.error-msg {
-    color: #dc2626;
-    font-size: 0.85rem;
-    margin-top: 10px;
-    text-align: center;
-}
-
-.switch-auth {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #64748b;
-}
-
-.switch-auth a {
-    color: #2563eb;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-/* App Header */
-.app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.btn-logout {
-    background-color: #f1f5f9;
-    color: #475569;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* Form Input Tugas */
-.form-tugas-cloud {
+/* Form Input */
+.form-tugas {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -115,6 +52,7 @@ header p {
     border-radius: 10px;
     font-size: 1rem;
     outline: none;
+    transition: border-color 0.2s;
 }
 
 #input-tugas:focus {
@@ -200,6 +138,7 @@ header p {
     width: 20px;
     height: 20px;
     margin-top: 2px;
+    cursor: pointer;
     accent-color: #2563eb;
     flex-shrink: 0;
 }
@@ -261,6 +200,7 @@ header p {
     flex-shrink: 0;
 }
 
+/* Footer */
 .footer-info {
     display: flex;
     justify-content: space-between;
