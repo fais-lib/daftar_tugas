@@ -20,12 +20,12 @@ import {
 
 // Konfigurasi Firebase Anda
 const firebaseConfig = {
-  apiKey: "AIzaSyBHgao_twEWoOYCdqhzCECkCKD-ykfdy3w",
-  authDomain: "https://firebaseapp.com",
-  projectId: "todo-app-fais",
-  storageBucket: "todo-app-fais.firebasestorage.app",
-  messagingSenderId: "78526400720",
-  appId: "1:78526400720:web:5218b55e6ad449066b36d5"
+    apiKey: "AIzaSyBHgao_twEWoOYCdqhzCECkCKD-ykfdy3w",
+    authDomain: "https://firebaseapp.com",
+    projectId: "todo-app-fais",
+    storageBucket: "todo-app-fais.firebasestorage.app",
+    messagingSenderId: "78526400720",
+    appId: "1:78526400720:web:5218b55e6ad449066b36d5"
 };
 
 // Inisialisasi Firebase
@@ -88,6 +88,8 @@ authForm.addEventListener('submit', async (e) => {
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     authError.textContent = '';
+    btnAuth.disabled = true;
+    btnAuth.textContent = 'Memproses...';
 
     try {
         if (isRegisterMode) {
@@ -98,6 +100,9 @@ authForm.addEventListener('submit', async (e) => {
         authForm.reset();
     } catch (error) {
         authError.textContent = 'Gagal: ' + error.message;
+    } finally {
+        btnAuth.disabled = false;
+        btnAuth.textContent = isRegisterMode ? 'Daftar' : 'Masuk';
     }
 });
 
