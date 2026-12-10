@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+    color: #333;
+}
+
+.container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 480px; /* Lebar maksimal ideal untuk tampilan HP & Desktop */
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: #1a1a1a;
+}
+
+header p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Form Input */
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#input-tugas {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem; /* Ukuran 16px mencegah auto-zoom di iPhone/Android */
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#input-tugas:focus {
+    border-color: #2563eb;
+}
+
+#btn-tambah {
+    padding: 12px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btn-tambah:active {
+    background-color: #1d4ed8;
+}
+
+/* Tombol Filter */
+.filter-group {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    background-color: #f1f5f9;
+    color: #475569;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+/* Daftar Tugas */
+#daftar-tugas {
+    list-style: none;
+    margin-bottom: 16px;
+}
+
+.item-tugas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    gap: 10px;
+    transition: background-color 0.2s;
+}
+
+.item-kiri {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    cursor: pointer;
+    word-break: break-word; /* Agar teks panjang turun ke bawah dan tidak melebar */
+}
+
+.checkbox-tugas {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #2563eb;
+    flex-shrink: 0;
+}
+
+.teks-tugas {
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.item-tugas.selesai .teks-tugas {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.btn-hapus {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Footer */
+.footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #64748b;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#btn-hapus-selesai {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 0.85rem;
+    cursor: pointer;
+}

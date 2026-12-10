@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Tag viewport wajib agar tampilan pas dan tidak mengecil di layar HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Tugas Saya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Daftar Tugas</h1>
+            <p id="tanggal-hari-ini"></p>
+        </header>
+
+        <form id="form-tugas" class="input-group">
+            <input type="text" id="input-tugas" placeholder="Tulis tugas baru..." required autocomplete="off">
+            <button type="submit" id="btn-tambah">Tambah</button>
+        </form>
+
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="semua">Semua</button>
+            <button class="filter-btn" data-filter="belum">Belum Selesai</button>
+            <button class="filter-btn" data-filter="selesai">Selesai</button>
+        </div>
+
+        <ul id="daftar-tugas">
+            <!-- Daftar tugas akan muncul di sini lewat JavaScript -->
+        </ul>
+
+        <div class="footer-info">
+            <span id="sisa-tugas">0 tugas tersisa</span>
+            <button id="btn-hapus-selesai">Hapus yang Selesai</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
