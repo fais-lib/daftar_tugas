@@ -16,7 +16,7 @@ body {
 .container {
     background-color: #ffffff;
     width: 100%;
-    max-width: 480px; /* Lebar maksimal ideal untuk tampilan HP & Desktop */
+    max-width: 500px;
     border-radius: 16px;
     padding: 24px 20px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -27,7 +27,7 @@ header {
 }
 
 header h1 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     color: #1a1a1a;
 }
 
@@ -37,29 +37,106 @@ header p {
     margin-top: 4px;
 }
 
-/* Form Input */
-.input-group {
+/* Auth Styling */
+.auth-form {
     display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-form input {
+    padding: 12px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.auth-form button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.error-msg {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.switch-auth {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.switch-auth a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* App Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-logout {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Form Input Tugas */
+.form-tugas-cloud {
+    display: flex;
+    flex-direction: column;
     gap: 8px;
     margin-bottom: 16px;
 }
 
 #input-tugas {
-    flex: 1;
+    width: 100%;
     padding: 12px 14px;
     border: 1.5px solid #ddd;
     border-radius: 10px;
-    font-size: 1rem; /* Ukuran 16px mencegah auto-zoom di iPhone/Android */
+    font-size: 1rem;
     outline: none;
-    transition: border-color 0.2s;
 }
 
 #input-tugas:focus {
     border-color: #2563eb;
 }
 
+.input-meta {
+    display: flex;
+    gap: 8px;
+}
+
+#input-kategori, #input-deadline {
+    flex: 1;
+    padding: 10px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background-color: #fff;
+}
+
 #btn-tambah {
-    padding: 12px 18px;
+    padding: 10px 18px;
     background-color: #2563eb;
     color: white;
     border: none;
@@ -67,14 +144,9 @@ header p {
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
-#btn-tambah:active {
-    background-color: #1d4ed8;
-}
-
-/* Tombol Filter */
+/* Filter */
 .filter-group {
     display: flex;
     gap: 6px;
@@ -114,29 +186,62 @@ header p {
     border-radius: 10px;
     margin-bottom: 8px;
     gap: 10px;
-    transition: background-color 0.2s;
 }
 
 .item-kiri {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
     flex: 1;
     cursor: pointer;
-    word-break: break-word; /* Agar teks panjang turun ke bawah dan tidak melebar */
 }
 
 .checkbox-tugas {
     width: 20px;
     height: 20px;
-    cursor: pointer;
+    margin-top: 2px;
     accent-color: #2563eb;
     flex-shrink: 0;
+}
+
+.detail-tugas {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    word-break: break-word;
 }
 
 .teks-tugas {
     font-size: 0.95rem;
     line-height: 1.4;
+}
+
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.75rem;
+}
+
+.badge-kategori {
+    background-color: #e0e7ff;
+    color: #3730a3;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.badge-deadline {
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.badge-deadline.terlambat {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    font-weight: 600;
 }
 
 .item-tugas.selesai .teks-tugas {
@@ -156,7 +261,6 @@ header p {
     flex-shrink: 0;
 }
 
-/* Footer */
 .footer-info {
     display: flex;
     justify-content: space-between;

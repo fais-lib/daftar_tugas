@@ -2,33 +2,63 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <!-- Tag viewport wajib agar tampilan pas dan tidak mengecil di layar HP -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Tugas Saya</title>
+    <title>Daftar Tugas Cloud</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <!-- HALAMAN LOGIN & DAFTAR -->
+    <div id="auth-container" class="container">
         <header>
-            <h1>Daftar Tugas</h1>
-            <p id="tanggal-hari-ini"></p>
+            <h1 id="auth-title">Masuk ke Daftar Tugas</h1>
+            <p>Sinkronisasi tugas otomatis di HP & Laptop</p>
         </header>
 
-        <form id="form-tugas" class="input-group">
+        <form id="auth-form" class="auth-form">
+            <input type="email" id="email" placeholder="Email Anda" required>
+            <input type="password" id="password" placeholder="Password (min. 6 karakter)" required>
+            <button type="submit" id="btn-auth">Masuk</button>
+        </form>
+
+        <p id="auth-error" class="error-msg"></p>
+        <p class="switch-auth">
+            <span id="switch-text">Belum punya akun?</span>
+            <a href="#" id="btn-switch-mode">Daftar sekarang</a>
+        </p>
+    </div>
+
+    <!-- HALAMAN APLIKASI UTAMA -->
+    <div id="app-container" class="container" style="display: none;">
+        <header class="app-header">
+            <div>
+                <h1>Daftar Tugas</h1>
+                <p id="user-email-display"></p>
+            </div>
+            <button id="btn-logout" class="btn-logout">Keluar</button>
+        </header>
+
+        <form id="form-tugas" class="form-tugas-cloud">
             <input type="text" id="input-tugas" placeholder="Tulis tugas baru..." required autocomplete="off">
-            <button type="submit" id="btn-tambah">Tambah</button>
+            <div class="input-meta">
+                <select id="input-kategori">
+                    <option value="Kuliah">📚 Kuliah</option>
+                    <option value="Organisasi">🤝 Organisasi</option>
+                    <option value="Pribadi">🏠 Pribadi</option>
+                    <option value="Lainnya">📌 Lainnya</option>
+                </select>
+                <input type="date" id="input-deadline" required>
+                <button type="submit" id="btn-tambah">Tambah</button>
+            </div>
         </form>
 
         <div class="filter-group">
             <button class="filter-btn active" data-filter="semua">Semua</button>
-            <button class="filter-btn" data-filter="belum">Belum Selesai</button>
+            <button class="filter-btn" data-filter="belum">Belum</button>
             <button class="filter-btn" data-filter="selesai">Selesai</button>
         </div>
 
-        <ul id="daftar-tugas">
-            <!-- Daftar tugas akan muncul di sini lewat JavaScript -->
-        </ul>
+        <ul id="daftar-tugas"></ul>
 
         <div class="footer-info">
             <span id="sisa-tugas">0 tugas tersisa</span>
@@ -36,6 +66,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Menggunakan type="module" untuk Firebase v10 -->
+    <script type="module" src="script.js"></script>
 </body>
 </html>
