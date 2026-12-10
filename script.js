@@ -15,20 +15,17 @@ import {
     updateDoc, 
     deleteDoc, 
     query, 
-    where, 
-    orderBy 
+    where 
 } from "https://gstatic.com";
 
-// ==========================================
-// TEMPELKAN KODE firebaseConfig ANDA DI SINI
-// ==========================================
+// Konfigurasi Firebase Anda
 const firebaseConfig = {
-    apiKey: "ISI_API_KEY_ANDA",
-    authDomain: "ISI_AUTH_DOMAIN_ANDA",
-    projectId: "ISI_PROJECT_ID_ANDA",
-    storageBucket: "ISI_STORAGE_BUCKET_ANDA",
-    messagingSenderId: "ISI_MESSAGING_SENDER_ID_ANDA",
-    appId: "ISI_APP_ID_ANDA"
+  apiKey: "AIzaSyBHgao_twEWoOYCdqhzCECkCKD-ykfdy3w",
+  authDomain: "https://firebaseapp.com",
+  projectId: "todo-app-fais",
+  storageBucket: "todo-app-fais.firebasestorage.app",
+  messagingSenderId: "78526400720",
+  appId: "1:78526400720:web:5218b55e6ad449066b36d5"
 };
 
 // Inisialisasi Firebase
@@ -125,7 +122,7 @@ onAuthStateChanged(auth, (user) => {
     }
 });
 
-// Ambil Data Realtime dari Firestore (Sinkron otomatis HP & Laptop)
+// Ambil Data Realtime dari Firestore
 function muatTugasRealtime(uid) {
     const q = query(
         collection(db, "tugas"),
@@ -137,7 +134,6 @@ function muatTugasRealtime(uid) {
             id: doc.id,
             ...doc.data()
         }));
-        // Urutkan berdasarkan deadline terdekat
         daftarTugas.sort((a, b) => a.deadline.localeCompare(b.deadline));
         renderTugas();
     });
@@ -176,14 +172,12 @@ function renderTugas() {
             <button class="btn-hapus">Hapus</button>
         `;
 
-        // Update centang ke Firestore
         li.querySelector('.checkbox-tugas').addEventListener('change', async (e) => {
             await updateDoc(doc(db, "tugas", tugas.id), {
                 selesai: e.target.checked
             });
         });
 
-        // Hapus tugas dari Firestore
         li.querySelector('.btn-hapus').addEventListener('click', async () => {
             await deleteDoc(doc(db, "tugas", tugas.id));
         });
